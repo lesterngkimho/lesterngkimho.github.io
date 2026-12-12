@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Heart of Christmas – Stage</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a24b;--gold-bright:#ffd76a;--stage-top:#a8121f;--stage-bottom:#3d050b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Playfair Display',Georgia,serif;color:#fff;overflow-x:hidden;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0,var(--stage-top),var(--stage-bottom) 78%) fixed;min-height:100vh}
+/* min-height, not height: short content stays centred, long boards (e.g. 30 winners) scroll */
+#stage{min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(12px,2.5vh,32px) clamp(12px,2vw,32px)}
+.title{font-family:'Great Vibes',cursive;font-size:clamp(3rem,9vh,6.5rem);color:var(--gold-bright);line-height:1.05;text-shadow:0 3px 10px #000a}
+.cong{font-weight:900;letter-spacing:3px;font-size:clamp(1.3rem,3.6vh,2.6rem);color:#fff;margin:6px 0;text-shadow:0 2px 6px #0008}
+.round{font-weight:900;letter-spacing:2px;font-size:clamp(1.2rem,3.2vh,2.2rem);color:var(--gold-bright);margin:4px 0;text-shadow:0 2px 6px #0008}
+.idle{font-size:clamp(1.4rem,4vh,2.6rem);color:#fff;opacity:.9;margin-top:2vh}
+.wheelbox{position:relative;width:min(80vw,68vh,640px);margin:0 auto}
+.wheelbox canvas{width:100%;height:auto;display:block}
+.ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:48px solid var(--gold-bright);filter:drop-shadow(0 3px 3px #000a);z-index:2}
+.now{font-size:clamp(2rem,6.5vh,4.4rem);font-weight:900;color:var(--gold-bright);min-height:1.3em;line-height:1.2;text-shadow:0 3px 10px #000a;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.board{display:grid;gap:2.5vh 2.5vw;text-align:left;margin-top:12px;width:100%;max-width:1700px}
+.col{background:rgba(0,0,0,.28);border:2px solid var(--gold-bright);border-radius:14px;padding:1vh 1.2vw}
+.wr{display:grid;grid-template-columns:2.4em 1fr auto;gap:.6em;padding:.5em .4em;border-bottom:1px solid #ffd76a66;animation:pop .6s backwards;align-items:center;line-height:1.2}
+.wr.h{color:var(--gold-bright);font-weight:900;font-size:.62em;letter-spacing:2px;animation:none;border-bottom:2px solid var(--gold-bright)}
+.wr .n{background:var(--gold-bright);color:var(--stage-bottom);border-radius:50%;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;font-weight:900}
+.wr .nm{font-weight:900;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 4px #0008}
+.wr .mb{color:var(--gold-bright);font-weight:900;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,20px)}
+.qr{width:min(62vh,62vw,560px);height:auto;background:#fff;padding:clamp(12px,2.5vh,24px);border-radius:18px;box-shadow:0 8px 30px #000a}
+.qr-url{font-size:clamp(1rem,2.8vh,1.9rem);color:var(--gold-bright);font-weight:900;word-break:break-all;text-shadow:0 2px 6px #0008}
+.fall{position:fixed;top:-30px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.fsbtn{position:fixed;right:10px;bottom:10px;z-index:100;opacity:.35;background:#0006;color:#fff;border:1px solid #fff8;border-radius:8px;padding:6px 10px;font:700 14px 'Playfair Display',serif;cursor:pointer}
+.fsbtn:hover,.fsbtn:focus{opacity:1}
+@media (max-width:760px){ .board{grid-template-columns:1fr !important} .wr{font-size:.9em} }
+</style></head><body>
+<div id="stage">
+  <div class="title">The Heart of Christmas</div>
+  <div id="body"><div class="idle">Waiting for the next round…</div></div>
+</div>
+<button class="fsbtn" id="fs" title="Full screen">⛶ Full screen</button>
+<script>
+/* Stage screen: no database access. It only listens for messages from the host page on this browser. */
+const bc = new BroadcastChannel('blessed-draw');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let soundOn = true, ac, busy = false;
+
+/* ---------- sound & confetti ---------- */
+function beep(f, d = .08, type = 'sine', v = .08) {
+  if (!soundOn) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {}
+}
+function fanfare() { [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => beep(f, .35, 'triangle', .12), i * 120)); }
+function fall(chars, n = 40) {
+  for (let i = 0; i < n; i++) { const e = document.createElement('div'); e.className = 'fall'; e.textContent = chars[i % chars.length];
+    e.style.left = Math.random() * 100 + 'vw'; e.style.fontSize = 18 + Math.random() * 26 + 'px';
+    e.style.animationDuration = 3 + Math.random() * 4 + 's'; e.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 9500); }
+}
+
+/* ---------- messages from the host ---------- */
+bc.onmessage = e => {
+  const m = e.data || {};
+  if (m.type === 'draw') runDraw(m);
+  else if (m.type === 'show') { if (!busy) showBoard(m.round, m.winners, false); }
+  else if (m.type === 'qr') { if (!busy) showQR(m); }
+  else if (m.type === 'sound') soundOn = !!m.on;
+  else if (m.type === 'reset') { if (!busy) { $('#body').innerHTML = '<div class="idle">Waiting for the next round…</div>'; } }
+};
+bc.postMessage({ type: 'hello' });   // ask the host to send the current round, if any
+
+/* ---------- the draw ---------- */
+async function runDraw(m) {
+  if (busy) return; busy = true;
+  // decoy names come from the whole registration list; the winners are always included
+  const pool = [...new Set((m.pool || []).concat(m.winners.map(w => w.name)))];
+  $('#body').innerHTML = `<div class="round">ROUND ${m.round} · BLESSED DRAW</div>
+    <div class="wheelbox"><div class="ptr"></div><canvas id="wh" width="900" height="900"></canvas></div><div class="now" id="now">&nbsp;</div>`;
+  let rot = 0;
+  for (let i = 0; i < m.winners.length; i++) {
+    const w = m.winners[i];
+    const others = pool.filter(x => x !== w.name).sort(() => Math.random() - .5).slice(0, 11);
+    const labels = others.concat([w.name]).sort(() => Math.random() - .5);
+    rot = await spinTo(labels, labels.indexOf(w.name), rot);
+    const now = $('#now'); now.innerHTML = `#${i + 1} ${esc(w.name)}`; now.style.animation = 'none'; void now.offsetWidth; now.style.animation = '';
+    fanfare(); fall(['⭐', '✨', '🎁'], 12); await sleep(1400);
+  }
+  busy = false;
+  showBoard(m.round, m.winners, true); fall(['🎉', '⭐', '✨', '🎄'], 50);
+}
+function drawWheel(c, labels, rot) {
+  const x = c.getContext('2d'), N = labels.length, a = 2 * Math.PI / N, R = 440, cols = ['#9b111e', '#14532d', '#c9a24b', '#fffaf0'];
+  x.clearRect(0, 0, 900, 900); x.save(); x.translate(450, 450);
+  x.beginPath(); x.arc(0, 0, R + 8, 0, 7); x.fillStyle = '#ffd76a'; x.fill();
+  for (let i = 0; i < N; i++) {
+    const s = rot - Math.PI / 2 + i * a; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, s, s + a); x.closePath();
+    x.fillStyle = cols[i % 4]; x.fill(); x.strokeStyle = '#ffd76a'; x.lineWidth = 3; x.stroke();
+    x.save(); x.rotate(s + a / 2); x.textAlign = 'right'; x.font = 'bold 40px "Playfair Display", Georgia, serif';
+    const txt = labels[i].length > 15 ? labels[i].slice(0, 14) + '…' : labels[i];
+    const dark = (i % 4 > 1);
+    x.lineJoin = 'round'; x.lineWidth = 6; x.strokeStyle = dark ? '#fffaf0' : '#3d050b';
+    x.strokeText(txt, R - 30, 14);                       // outline keeps names readable on any segment colour
+    x.fillStyle = dark ? '#3d050b' : '#fff'; x.fillText(txt, R - 30, 14); x.restore();
+  }
+  x.beginPath(); x.arc(0, 0, 62, 0, 7); x.fillStyle = '#9b111e'; x.fill(); x.lineWidth = 8; x.strokeStyle = '#ffd76a'; x.stroke();
+  x.fillStyle = '#ffd76a'; x.font = '60px serif'; x.textAlign = 'center'; x.fillText('★', 0, 22); x.restore();
+}
+function spinTo(labels, k, start) {
+  const c = $('#wh'), N = labels.length, a = 2 * Math.PI / N;
+  const target = -(k * a + a / 2) + (Math.random() - .5) * a * .6;           // stop inside the winner's segment, under the pointer
+  const mod = v => ((v % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  const end = start + 6 * 2 * Math.PI + mod(target - start), dur = 5200, t0 = performance.now();
+  let lastSeg = -1;
+  return new Promise(res => (function f(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4), r = start + (end - start) * e;
+    drawWheel(c, labels, r);
+    const seg = Math.floor(mod(-r) / a); if (seg !== lastSeg) { beep(900, .03, 'square', .04); lastSeg = seg; }
+    p < 1 ? requestAnimationFrame(f) : res(end);
+  })(t0));
+}
+
+/* ---------- registration QR for guests ---------- */
+function showQR(m) {
+  $('#body').innerHTML = `<div class="qr-wrap">
+    <div class="cong">SCAN TO REGISTER FOR THE BLESSED DRAW</div>
+    <img class="qr" src="${m.dataUrl}" alt="Registration QR code">
+    <div class="qr-url">${esc(m.url)}</div></div>`;
+}
+
+/* ---------- winners board (column rules as in the spec: 5 -> 1 col, 10 -> 2, 20 -> 2, 30 -> 3) ---------- */
+function showBoard(round, ws, anim) {
+  const n = ws.length, cols = n <= 5 ? 1 : n <= 20 ? 2 : Math.ceil(n / 10), per = Math.ceil(n / cols);
+  // bigger text when there are fewer rows per column, capped so the whole board fits the screen height
+  const fs = Math.max(1.6, Math.min(4.2, 60 / (per * 1.9)));
+  let h = `<div class="cong">CONGRATULATIONS TO OUR LUCKY WINNERS!</div>
+    <div class="round">ROUND ${round}</div>
+    <div class="board" style="grid-template-columns:repeat(${cols},1fr);font-size:${fs}vh">`;
+  for (let c = 0; c < cols; c++) {
+    h += `<div class="col"><div class="wr h"><span>No.</span><span>NAME</span><span style="text-align:right">MOBILE</span></div>`;
+    ws.slice(c * per, (c + 1) * per).forEach((w, i) => { const idx = c * per + i;
+      h += `<div class="wr" style="animation-delay:${anim ? idx * .25 : 0}s"><span class="n">${idx + 1}</span><span class="nm">${esc(w.name)}</span><span class="mb">*****${esc(w.last5)}</span></div>`; });
+    h += '</div>';
+  }
+  $('#body').innerHTML = h + '</div>';
+}
+
+/* ---------- full screen ---------- */
+$('#fs').onclick = () => { document.documentElement.requestFullscreen?.(); };
+
+/* ---------- demo: open stage.html#demo to rehearse with fake names (no database involved) ---------- */
+if (location.hash === '#demo') {
+  const names = ['Aiman Tan','Brenda Lim','Chong Wei','Devi Nair','Ethan Lee','Farah Ismail','Grace Ooi','Hafiz Rahman','Ivy Yap','Jason Ho','Kelly Wong','Lydia Chua','Mohan Raj','Nicole Lau','Oscar Goh','Priya Shah','Quinn Teo'];
+  const pool = names.slice(), winners = pool.sort(() => Math.random() - .5).slice(0, 10).map(n => ({ name: n, last5: String(10000 + Math.floor(Math.random() * 89999)) }));
+  runDraw({ type: 'draw', round: 1, winners, pool: names });
+}
+</script></body></html>
