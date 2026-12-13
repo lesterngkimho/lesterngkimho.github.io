@@ -322,6 +322,124 @@ nav a[aria-current="page"] {
   color: var(--fg);
 }
 
+/* Hamburger menu. The button only exists when JavaScript is on (the .js class is set in each
+   page's <head>), so without JS the full nav list stays visible on every screen size. */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-toggle-icon {
+  position: relative;
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-icon::before {
+  top: -6px;
+}
+
+.nav-toggle-icon::after {
+  top: 6px;
+}
+
+.site-header.nav-open .nav-toggle-icon {
+  background-color: transparent;
+}
+
+.site-header.nav-open .nav-toggle-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.site-header.nav-open .nav-toggle-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Below the 900px breakpoint: links drop down as a full-width column under the header row */
+@media (max-width: 899px) {
+  /* Keep brand, menu button and theme pill on one header row */
+  .site-header .wrap {
+    gap: 0.5rem;
+  }
+
+  .site-header .brand {
+    font-size: 0.85rem;
+    gap: 0.45rem;
+  }
+
+  .site-header .brand-mark {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .site-header .theme-toggle {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js .site-header nav {
+    display: none;
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .js .site-header.nav-open nav {
+    display: block;
+  }
+
+  .site-header nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-header nav a {
+    display: block;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
 main {
   padding: 1rem 0 3rem;
 }
