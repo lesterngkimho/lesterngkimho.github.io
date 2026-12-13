@@ -5,8 +5,8 @@
   --accent: #0f766e;
   --line: #e4e4e0;
   --card: #ffffff;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: var(--font-mono);
   --max: 42rem;
 }
 
