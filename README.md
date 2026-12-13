@@ -1,19 +1,24 @@
 # lesterngkimho.github.io
 
-Personal and professional website, built with Jekyll and hosted on GitHub Pages at [www.lesterngkimho.my](https://www.lesterngkimho.my).
+Personal website, hosted on GitHub Pages at [www.lesterngkimho.my](https://www.lesterngkimho.my).
 
-## Run locally
+Plain HTML and CSS with no build step. There is no framework or generator to install.
+
+## Preview locally
+
+Any static file server works, for example:
 
 ```bash
-bundle install
-bundle exec jekyll serve
+python3 -m http.server 8000
 ```
 
-Then open http://localhost:4000. Restart the server after changing `_config.yml`.
+Then open http://localhost:8000.
 
 ## Where to edit
 
-- **Site settings, social links, résumé link:** `_config.yml`
-- **Projects:** `_data/projects.yml` (one entry per project)
-- **Pages:** `index.markdown`, `about.markdown`, `hire-me.markdown`, `contact.markdown`, `projects.markdown`
-- **Blog posts:** `_posts/`
+- **Styles:** `assets/css/style.css` (colours are CSS variables at the top; dark mode is automatic)
+- **Pages:** `index.html`, `about-me/`, `projects/`, `hire-me/`, `contact/`, `posts/welcome/`, `404.html`
+- **Projects:** edit the card list in `projects/index.html`
+- **Header/footer nav:** repeated in each page, so update all of them when you add or rename a page
+
+`.nojekyll` tells GitHub Pages to serve the files as-is instead of running Jekyll.
