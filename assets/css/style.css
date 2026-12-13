@@ -438,6 +438,36 @@ nav a[aria-current="page"] {
     padding: 0.75rem 0;
     border-top: 1px solid var(--line);
   }
+
+  /* With JavaScript, the theme toggle moves from the header into the menu */
+  .js .site-header .wrap > .theme-toggle {
+    display: none;
+  }
+
+  .js .site-header .nav-theme {
+    display: block;
+  }
+
+  .site-header .nav-theme .theme-toggle {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .site-header .nav-theme .theme-toggle:hover {
+    border-color: var(--line);
+  }
+}
+
+/* The menu copy of the theme toggle is only used on small screens */
+.nav-theme {
+  display: none;
 }
 
 main {
