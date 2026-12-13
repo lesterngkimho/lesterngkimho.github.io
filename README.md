@@ -20,7 +20,7 @@ Then open http://localhost:8000.
 - **Theme switcher:** `assets/js/theme.js` plus the small inline script in each page's `<head>`
 - **Pages:** `index.html`, `about-me/`, `projects/`, `hire-me/`, `contact/`, `posts/` (index) and `posts/welcome/`, `404.html`
 - **Posts:** add a new `posts/<slug>/index.html`, then add it to `posts/index.html`, `feed.xml` and `sitemap.xml`
-- **Social/SEO:** `assets/favicon.svg`, `assets/og-image.png` (1200×630 share image), `robots.txt`, `sitemap.xml`, `feed.xml` (RSS)
+- **Social/SEO:** `assets/logo.svg` (LNKH monogram, also used as a CSS mask for the header brand), `assets/favicon.svg`, `favicon.ico`, `assets/apple-touch-icon.png`, `assets/icon-*.png`, `site.webmanifest`, `assets/og-image.png` (1200×630 share image), `robots.txt`, `sitemap.xml`, `feed.xml` (RSS)
 - **Projects:** edit the card list in `projects/index.html`
 - **Header/footer nav:** repeated in each page, so update all of them when you add or rename a page
 

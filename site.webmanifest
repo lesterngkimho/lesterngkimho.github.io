@@ -1,0 +1,12 @@
+{
+  "name": "Lester Ng Kim Ho",
+  "short_name": "Lester",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f8ee",
+  "theme_color": "#137a2e",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
