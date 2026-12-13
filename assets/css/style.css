@@ -6,7 +6,7 @@
   --line: #e4e4e0;
   --card: #ffffff;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --font-sans: var(--font-mono);
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max: 42rem;
 }
 
@@ -72,6 +72,7 @@ a:hover {
 h1,
 h2,
 h3 {
+  font-family: var(--font-mono);
   line-height: 1.25;
   letter-spacing: -0.01em;
   font-weight: 650;
@@ -141,6 +142,7 @@ code,
 }
 
 .brand {
+  font-family: var(--font-mono);
   font-weight: 650;
   color: var(--fg);
   text-decoration: none;
@@ -162,6 +164,7 @@ nav li + li {
 nav a {
   color: var(--muted);
   text-decoration: none;
+  font-family: var(--font-mono);
   font-size: 0.95rem;
 }
 
@@ -180,6 +183,7 @@ main {
 
 .hero .tag {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--accent);
   border: 1px solid var(--line);
@@ -202,6 +206,7 @@ main {
   border: 1px solid var(--line);
   color: var(--fg);
   text-decoration: none;
+  font-family: var(--font-mono);
   font-size: 0.95rem;
   background: var(--card);
 }
@@ -298,6 +303,7 @@ main {
 }
 
 .not-found .code {
+  font-family: var(--font-mono);
   font-size: 5rem;
   font-weight: 700;
   line-height: 1;
