@@ -1,15 +1,46 @@
+/* Monaspace (SIL OFL 1.1), self-hosted from assets/fonts/. See assets/fonts/LICENSE-monaspace.txt */
+@font-face {
+  font-family: "Monaspace Neon";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/monaspace-neon-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Monaspace Neon";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/monaspace-neon-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Monaspace Xenon";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/monaspace-xenon-latin-700.woff2") format("woff2");
+}
+
 :root {
-  --bg: #fafaf9;
-  --fg: #1c1c1e;
-  --muted: #6b6b70;
-  --accent: #0f766e;
-  --line: #e4e4e0;
-  --card: #ffffff;
-  /* Monaspace (SIL OFL 1.1), loaded from Fontsource in each page's <head> */
+  /* Light: dark green ink on pale paper. Dark: neutral grey with a phosphor-green accent.
+     Dark is the default when the system asks for dark. */
+  --bg: #f2f8ee;
+  --fg: #0d2e14;
+  --muted: #3f6b4a;
+  --accent: #137a2e;
+  --line: #c6dbc0;
+  --card: #fbfef9;
+  color-scheme: light;
+  /* Monaspace (SIL OFL 1.1), self-hosted from assets/fonts/ */
   --font-body: "Monaspace Neon", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-display: "Monaspace Xenon", "Monaspace Neon", ui-monospace, monospace;
   --font-mono: var(--font-body);
-  --max: 42rem;
+  /* Frame width: fills most of a desktop screen, capped for very wide displays */
+  --frame: 96rem;
+  /* Reading measure: about 70 characters per line of body text. Set in rem so headings share the same width */
+  --measure: 42rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,9 +48,10 @@
     --bg: #111113;
     --fg: #ececee;
     --muted: #9a9aa2;
-    --accent: #5eead4;
+    --accent: #39ff6e;
     --line: #2a2a2f;
     --card: #18181b;
+    color-scheme: dark;
   }
 }
 
@@ -27,9 +59,20 @@
   --bg: #111113;
   --fg: #ececee;
   --muted: #9a9aa2;
-  --accent: #5eead4;
+  --accent: #39ff6e;
   --line: #2a2a2f;
   --card: #18181b;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f2f8ee;
+  --fg: #0d2e14;
+  --muted: #3f6b4a;
+  --accent: #137a2e;
+  --line: #c6dbc0;
+  --card: #fbfef9;
+  color-scheme: light;
 }
 
 *,
@@ -124,11 +167,102 @@ code,
   font-size: 0.9em;
 }
 
+.site-header nav {
+  margin-left: auto;
+}
+
+.theme-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  text-decoration: none;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* Layout */
 
 .wrap {
-  width: min(100% - 2rem, var(--max));
+  width: min(100% - 2rem, var(--frame));
   margin-inline: auto;
+}
+
+/* Desktop and wide screens: frame takes 80% of the viewport, up to --frame */
+@media (min-width: 900px) {
+  .wrap {
+    width: min(80vw, var(--frame));
+  }
+}
+
+/* Text stays at a readable measure, centred within the wider frame */
+main > h1,
+main > h2,
+main > p,
+main > ul,
+main > .lead,
+main > .bare-list,
+main > article:not(.card),
+main > .card,
+.hero .lead {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+main > .actions {
+  max-width: var(--measure);
+  margin-inline: auto;
+  justify-content: center;
+}
+
+/* Hero is centred as a block */
+.hero {
+  text-align: center;
+}
+
+.hero .tag {
+  margin-inline: auto;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+/* Latest cards sit side by side on wide screens */
+@media (min-width: 900px) {
+  .latest {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .latest h2 {
+    grid-column: 1 / -1;
+  }
 }
 
 .site-header {
@@ -231,33 +365,18 @@ main {
   margin: 1rem 0;
 }
 
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
 .card .stack {
   font-size: 0.9rem;
   color: var(--muted);
   margin: 0 0 0.5rem;
-}
-
-.card .links {
-  margin: 0.75rem 0 0;
-  font-size: 0.95rem;
-}
-
-.pill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem;
-}
-
-.pill-list li {
-  margin: 0;
-  font-size: 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.15rem 0.7rem;
-  background: var(--card);
 }
 
 .bare-list {
@@ -299,9 +418,23 @@ main {
   margin-bottom: 2rem;
 }
 
+.post-list li {
+  margin-bottom: 0.9rem;
+}
+
+.post-date {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .not-found {
   padding: 5rem 0;
   text-align: center;
+}
+
+.actions.center {
+  justify-content: center;
 }
 
 .not-found .code {

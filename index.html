@@ -3,15 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f8ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
   <title>Lester Ng Kim Ho</title>
   <meta name="description" content="Lester Ng Kim Ho — software engineering analyst based in Malaysia, open to freelance collaborations.">
   <link rel="canonical" href="https://www.lesterngkimho.my/">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monaspace-neon@5.3.0/400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monaspace-neon@5.3.0/600.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monaspace-xenon@5.3.0/700.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lester Ng Kim Ho">
+  <meta property="og:title" content="Lester Ng Kim Ho">
+  <meta property="og:description" content="Lester Ng Kim Ho — software engineering analyst based in Malaysia, open to freelance collaborations.">
+  <meta property="og:url" content="https://www.lesterngkimho.my/">
+  <meta property="og:image" content="https://www.lesterngkimho.my/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Lester Ng Kim Ho" href="/feed.xml">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">Lester Ng Kim Ho</a>
@@ -19,14 +31,16 @@
         <ul>
           <li><a href="/about-me/">About</a></li>
           <li><a href="/projects/">Projects</a></li>
+          <li><a href="/posts/">Posts</a></li>
           <li><a href="/hire-me/">Hire Me</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">theme</button>
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <section class="hero">
       <span class="tag">Open to freelance work</span>
       <h1>Hi, I'm Lester.</h1>
@@ -36,6 +50,22 @@
         <a class="button" href="/hire-me/">What I can help with</a>
         <a class="button" href="/contact/">Get in touch</a>
       </div>
+    </section>
+
+    <section class="latest" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Latest</h2>
+
+      <article class="card">
+        <p class="post-date">31 October 2026 · Post</p>
+        <h3><a href="/posts/welcome/">Welcome to my website</a></h3>
+        <p class="muted">What this site is for, and what I plan to write about.</p>
+      </article>
+
+      <article class="card">
+        <p class="stack"><strong>Featured project</strong></p>
+        <h3><a href="/projects/">BananaCina</a></h3>
+        <p class="muted">A personal Android app for learning Malaysian Mandarin, built in Kotlin with Jetpack Compose.</p>
+      </article>
     </section>
   </main>
 
@@ -49,5 +79,6 @@
       <p>&copy; 2026 Lester Ng Kim Ho</p>
     </div>
   </footer>
+  <script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

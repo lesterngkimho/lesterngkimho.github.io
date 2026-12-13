@@ -16,8 +16,11 @@ Then open http://localhost:8000.
 
 ## Where to edit
 
-- **Styles:** `assets/css/style.css` (colours are CSS variables at the top; dark mode is automatic)
-- **Pages:** `index.html`, `about-me/`, `projects/`, `hire-me/`, `contact/`, `posts/welcome/`, `404.html`
+- **Styles:** `assets/css/style.css` (colours are CSS variables at the top; the header toggle switches light/dark and falls back to the system setting)
+- **Theme switcher:** `assets/js/theme.js` plus the small inline script in each page's `<head>`
+- **Pages:** `index.html`, `about-me/`, `projects/`, `hire-me/`, `contact/`, `posts/` (index) and `posts/welcome/`, `404.html`
+- **Posts:** add a new `posts/<slug>/index.html`, then add it to `posts/index.html`, `feed.xml` and `sitemap.xml`
+- **Social/SEO:** `assets/favicon.svg`, `assets/og-image.png` (1200×630 share image), `robots.txt`, `sitemap.xml`, `feed.xml` (RSS)
 - **Projects:** edit the card list in `projects/index.html`
 - **Header/footer nav:** repeated in each page, so update all of them when you add or rename a page
 

@@ -3,27 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f8ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
   <title>Page not found — Lester Ng Kim Ho</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monaspace-neon@5.3.0/400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monaspace-neon@5.3.0/600.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monaspace-xenon@5.3.0/700.css">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">Lester Ng Kim Ho</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">theme</button>
     </div>
   </header>
 
-  <main class="wrap not-found">
+  <main id="main" class="wrap not-found">
     <p class="code">404</p>
     <h1>Page not found</h1>
     <p class="muted">The page you're looking for doesn't exist or has moved.</p>
-    <div class="actions" style="justify-content:center">
+    <div class="actions center">
       <a class="button primary" href="/">Back to home</a>
     </div>
   </main>
+  <script src="/assets/js/theme.js" defer></script>
 </body>
 </html>
