@@ -5,8 +5,10 @@
   --accent: #0f766e;
   --line: #e4e4e0;
   --card: #ffffff;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Monaspace (SIL OFL 1.1), loaded from Fontsource in each page's <head> */
+  --font-body: "Monaspace Neon", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Monaspace Xenon", "Monaspace Neon", ui-monospace, monospace;
+  --font-mono: var(--font-body);
   --max: 42rem;
 }
 
@@ -44,7 +46,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 1rem/1.7 var(--font-sans);
+  font: 1rem/1.7 var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -72,10 +74,10 @@ a:hover {
 h1,
 h2,
 h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 h1 {
