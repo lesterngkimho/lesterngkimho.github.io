@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="Lester Ng Kim Ho" href="/feed.xml">
-  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -30,13 +30,15 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Lester Ng Kim Ho</a>
-      <nav aria-label="Main">
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Main">
         <ul>
           <li><a href="/about-me/">About</a></li>
           <li><a href="/projects/">Projects</a></li>
           <li><a href="/posts/">Posts</a></li>
           <li><a href="/hire-me/" aria-current="page">Hire Me</a></li>
           <li><a href="/contact/">Contact</a></li>
+          <li class="nav-theme"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">theme</button></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">theme</button>
@@ -80,5 +82,6 @@
     </div>
   </footer>
   <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
