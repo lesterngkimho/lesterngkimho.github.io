@@ -71,6 +71,9 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--fg);
   font: 1rem/1.7 var(--font-body);
@@ -200,6 +203,20 @@ code,
   .wrap {
     width: min(80vw, var(--frame));
   }
+
+  /* Reading column grows with the frame on desktop, so text and cards share one width */
+  :root {
+    --measure: min(56vw, 56rem);
+  }
+}
+
+/* Footer stays at the bottom of the screen on short pages */
+main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  margin-top: auto;
 }
 
 /* Text stays at a readable measure, centred within the wider frame */
@@ -211,6 +228,7 @@ main > .lead,
 main > .bare-list,
 main > article:not(.card),
 main > .card,
+main > section:not(.latest):not(.hero),
 .hero .lead {
   max-width: var(--measure);
   margin-inline: auto;
@@ -235,17 +253,24 @@ main > .actions {
   justify-content: center;
 }
 
-/* Latest cards sit side by side on wide screens */
+/* Latest cards sit side by side on wide screens, centred as a group */
 @media (min-width: 900px) {
   .latest {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
     gap: 1rem;
-    align-items: start;
   }
 
   .latest h2 {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
+    text-align: center;
+  }
+
+  .latest > .card {
+    flex: 1 1 20rem;
+    margin: 0;
   }
 }
 
