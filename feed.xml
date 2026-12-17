@@ -2,14 +2,14 @@
 <rss version="2.0">
   <channel>
     <title>Lester Ng Kim Ho</title>
-    <link>https://www.lesterngkimho.my/posts/</link>
+    <link>https://lesterngkimho.my/posts/</link>
     <description>Notes from Lester Ng Kim Ho on mobile development, Linux tooling and the things he runs into while building apps.</description>
     <language>en</language>
-    <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://www.lesterngkimho.my/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://lesterngkimho.my/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Welcome to my website</title>
-      <link>https://www.lesterngkimho.my/posts/welcome/</link>
-      <guid isPermaLink="true">https://www.lesterngkimho.my/posts/welcome/</guid>
+      <link>https://lesterngkimho.my/posts/welcome/</link>
+      <guid isPermaLink="true">https://lesterngkimho.my/posts/welcome/</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0800</pubDate>
       <description>Welcome post for Lester Ng Kim Ho's website.</description>
     </item>

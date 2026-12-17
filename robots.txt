@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.lesterngkimho.my/sitemap.xml
+Sitemap: https://lesterngkimho.my/sitemap.xml

@@ -1,41 +1,25 @@
-/* Monaspace (SIL OFL 1.1), self-hosted from assets/fonts/. See assets/fonts/LICENSE-monaspace.txt */
+/* Monaspace Argon (SIL OFL 1.1), self-hosted from assets/fonts/. See assets/fonts/LICENSE-monaspace.txt */
 @font-face {
-  font-family: "Monaspace Neon";
+  font-family: "Monaspace Argon";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("/assets/fonts/monaspace-neon-latin-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Monaspace Neon";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/monaspace-neon-latin-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Monaspace Xenon";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/monaspace-xenon-latin-700.woff2") format("woff2");
+  src: url("/assets/fonts/monaspace-argon-var-latin.woff2") format("woff2");
 }
 
 :root {
-  /* Light: dark green ink on pale paper. Dark: neutral grey with a phosphor-green accent.
+  /* Light: warm paper with deep green ink. Dark: soft charcoal with a mint accent.
      Dark is the default when the system asks for dark. */
-  --bg: #f2f8ee;
-  --fg: #0d2e14;
-  --muted: #3f6b4a;
-  --accent: #137a2e;
-  --line: #c6dbc0;
-  --card: #fbfef9;
+  --bg: #f7f6f2;
+  --fg: #1f2420;
+  --muted: #5b645d;
+  --accent: #2f6b4f;
+  --line: #dcdcd3;
+  --card: #fffffd;
   color-scheme: light;
-  /* Monaspace (SIL OFL 1.1), self-hosted from assets/fonts/ */
-  --font-body: "Monaspace Neon", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --font-display: "Monaspace Xenon", "Monaspace Neon", ui-monospace, monospace;
+  /* Monaspace Argon (SIL OFL 1.1), self-hosted from assets/fonts/ */
+  --font-body: "Monaspace Argon", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: var(--font-body);
   --font-mono: var(--font-body);
   /* Frame width: fills most of a desktop screen, capped for very wide displays */
   --frame: 96rem;
@@ -45,33 +29,33 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111113;
-    --fg: #ececee;
-    --muted: #9a9aa2;
-    --accent: #39ff6e;
-    --line: #2a2a2f;
-    --card: #18181b;
+    --bg: #16181a;
+    --fg: #e4e6e3;
+    --muted: #9aa39d;
+    --accent: #8fd3ad;
+    --line: #2c3130;
+    --card: #1d2123;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #111113;
-  --fg: #ececee;
-  --muted: #9a9aa2;
-  --accent: #39ff6e;
-  --line: #2a2a2f;
-  --card: #18181b;
+  --bg: #16181a;
+  --fg: #e4e6e3;
+  --muted: #9aa39d;
+  --accent: #8fd3ad;
+  --line: #2c3130;
+  --card: #1d2123;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f2f8ee;
-  --fg: #0d2e14;
-  --muted: #3f6b4a;
-  --accent: #137a2e;
-  --line: #c6dbc0;
-  --card: #fbfef9;
+  --bg: #f7f6f2;
+  --fg: #1f2420;
+  --muted: #5b645d;
+  --accent: #2f6b4f;
+  --line: #dcdcd3;
+  --card: #fffffd;
   color-scheme: light;
 }
 
@@ -120,7 +104,7 @@ h3 {
   font-family: var(--font-display);
   line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h1 {
