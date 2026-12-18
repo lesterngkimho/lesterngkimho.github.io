@@ -621,3 +621,12 @@ main {
     padding-top: 1.5rem;
   }
 }
+
+/* Footer credit line under the copyright */
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .credits {
+  margin-top: 0.25rem;
+}
