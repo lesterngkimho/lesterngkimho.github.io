@@ -1,8 +1,8 @@
 # lesterngkimho.my
 
-The personal website and blog of Lester Ng Kim Ho. Hand-written HTML and CSS, no build step. Live at https://lesterngkimho.my. File guide: `README.md`.
+The personal website and blog of Lester Ng Kim Ho. Hand-written HTML and CSS, no build step. Live at https://lesterngkimho.my. File guide: `.github/README.md`.
 
-**This repo is public, and pushing to `main` publishes the site.** Every file here, including this one, can be opened on the web. Work on a branch and ask Lester before anything reaches `main`. Never commit secrets, private plans or unpublished details, here or in commit messages and pull requests.
+**This repo is public, and pushing to `main` publishes the site.** Anyone can read every file here on GitHub, including this one, and the site serves everything outside `.github/`. Work on a branch and ask Lester before anything reaches `main`. Never commit secrets, private plans or unpublished details, here or in commit messages and pull requests.
 
 Planning notes are kept in a private workspace. If a task depends on them and they are not available in this session, ask; do not guess, and never copy them here.
 
