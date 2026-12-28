@@ -18,5 +18,6 @@ Planning notes are kept in a private workspace. If a task depends on them and th
 - Do not invent achievements, clients, credentials or experience.
 - Name a workplace, community or church only when Lester asks. Describe situations rather than people.
 - Project work belongs on lnkh.xyz, always written in lowercase. This site has no Projects page. The menu and the homepage button link to lnkh.xyz; other mentions are plain text.
+- No ads on this website.
 - Ko-fi stays a plain link on the Contact page and a tip line on About. No widgets or embedded scripts.
 - Use em dashes sparingly.
